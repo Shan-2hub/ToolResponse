@@ -1,0 +1,54 @@
+{
+  "task": "run_local_cache",
+  "first": {
+    "ok": true,
+    "data": "{\"query\": \"topic 12\", \"result\": \"cached observation\"}",
+    "error": null,
+    "meta": {
+      "tokens": 15,
+      "truncated": false,
+      "attempts": 1,
+      "cached": false
+    }
+  },
+  "second": {
+    "ok": true,
+    "data": "{\"query\": \"topic 12\", \"result\": \"cached observation\"}",
+    "error": null,
+    "meta": {
+      "tokens": 15,
+      "truncated": false,
+      "attempts": 1,
+      "cached": true
+    }
+  },
+  "underlying_calls": 1,
+  "tool_trace": [
+    {
+      "event": "tool_call",
+      "tool": "lookup",
+      "argument_sha256": "bb8235b70bd163fffa0b4b437b41ff7767e592b99a4185fcde03b009b97b9254",
+      "ok": true,
+      "error_code": null,
+      "meta": {
+        "tokens": 15,
+        "truncated": false,
+        "attempts": 1,
+        "cached": false
+      }
+    },
+    {
+      "event": "tool_call",
+      "tool": "lookup",
+      "argument_sha256": "bb8235b70bd163fffa0b4b437b41ff7767e592b99a4185fcde03b009b97b9254",
+      "ok": true,
+      "error_code": null,
+      "meta": {
+        "tokens": 15,
+        "truncated": false,
+        "attempts": 1,
+        "cached": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "task": "error_taxonomy",
+  "examples": [
+    {
+      "code": "timeout",
+      "category": "retryable",
+      "message": "Tool call exceeded timeout",
+      "retryable": true,
+      "action": "retry_with_exponential_backoff"
+    },
+    {
+      "code": "invalid_arguments",
+      "category": "user_fixable",
+      "message": "The required field 'query' is missing",
+      "retryable": false,
+      "action": "return_actionable_error_to_user"
+    },
+    {
+      "code": "tool_error",
+      "category": "fatal",
+      "message": "Unexpected internal failure",
+      "retryable": false,
+      "action": "stop_and_quarantine"
+    }
+  ]
+}

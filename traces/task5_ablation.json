@@ -1,0 +1,187 @@
+{
+  "experiment": "raw_vs_budget_shaped_tool_observations",
+  "goal_count": 10,
+  "context_budget_tokens": 80,
+  "observation_budget_tokens": 80,
+  "raw": {
+    "successes": 0,
+    "goals": 10,
+    "success_rate": 0.0,
+    "observation_tokens": 0,
+    "results": [
+      {
+        "goal": "goal-01",
+        "success": false,
+        "steps": 1,
+        "answer": null
+      },
+      {
+        "goal": "goal-02",
+        "success": false,
+        "steps": 1,
+        "answer": null
+      },
+      {
+        "goal": "goal-03",
+        "success": false,
+        "steps": 1,
+        "answer": null
+      },
+      {
+        "goal": "goal-04",
+        "success": false,
+        "steps": 1,
+        "answer": null
+      },
+      {
+        "goal": "goal-05",
+        "success": false,
+        "steps": 1,
+        "answer": null
+      },
+      {
+        "goal": "goal-06",
+        "success": false,
+        "steps": 1,
+        "answer": null
+      },
+      {
+        "goal": "goal-07",
+        "success": false,
+        "steps": 1,
+        "answer": null
+      },
+      {
+        "goal": "goal-08",
+        "success": false,
+        "steps": 1,
+        "answer": null
+      },
+      {
+        "goal": "goal-09",
+        "success": false,
+        "steps": 1,
+        "answer": null
+      },
+      {
+        "goal": "goal-10",
+        "success": false,
+        "steps": 1,
+        "answer": null
+      }
+    ],
+    "quarantined": [
+      {
+        "goal": "goal-01",
+        "reason": "unvalidated_or_missing_answer"
+      },
+      {
+        "goal": "goal-02",
+        "reason": "unvalidated_or_missing_answer"
+      },
+      {
+        "goal": "goal-03",
+        "reason": "unvalidated_or_missing_answer"
+      },
+      {
+        "goal": "goal-04",
+        "reason": "unvalidated_or_missing_answer"
+      },
+      {
+        "goal": "goal-05",
+        "reason": "unvalidated_or_missing_answer"
+      },
+      {
+        "goal": "goal-06",
+        "reason": "unvalidated_or_missing_answer"
+      },
+      {
+        "goal": "goal-07",
+        "reason": "unvalidated_or_missing_answer"
+      },
+      {
+        "goal": "goal-08",
+        "reason": "unvalidated_or_missing_answer"
+      },
+      {
+        "goal": "goal-09",
+        "reason": "unvalidated_or_missing_answer"
+      },
+      {
+        "goal": "goal-10",
+        "reason": "unvalidated_or_missing_answer"
+      }
+    ]
+  },
+  "shaped": {
+    "successes": 10,
+    "goals": 10,
+    "success_rate": 1.0,
+    "observation_tokens": 800,
+    "results": [
+      {
+        "goal": "goal-01",
+        "success": true,
+        "steps": 1,
+        "answer": "answer-01"
+      },
+      {
+        "goal": "goal-02",
+        "success": true,
+        "steps": 1,
+        "answer": "answer-02"
+      },
+      {
+        "goal": "goal-03",
+        "success": true,
+        "steps": 1,
+        "answer": "answer-03"
+      },
+      {
+        "goal": "goal-04",
+        "success": true,
+        "steps": 1,
+        "answer": "answer-04"
+      },
+      {
+        "goal": "goal-05",
+        "success": true,
+        "steps": 1,
+        "answer": "answer-05"
+      },
+      {
+        "goal": "goal-06",
+        "success": true,
+        "steps": 1,
+        "answer": "answer-06"
+      },
+      {
+        "goal": "goal-07",
+        "success": true,
+        "steps": 1,
+        "answer": "answer-07"
+      },
+      {
+        "goal": "goal-08",
+        "success": true,
+        "steps": 1,
+        "answer": "answer-08"
+      },
+      {
+        "goal": "goal-09",
+        "success": true,
+        "steps": 1,
+        "answer": "answer-09"
+      },
+      {
+        "goal": "goal-10",
+        "success": true,
+        "steps": 1,
+        "answer": "answer-10"
+      }
+    ],
+    "quarantined": []
+  },
+  "success_rate_delta": 1.0,
+  "note": "Local deterministic benchmark; no remote model or API credentials are used."
+}

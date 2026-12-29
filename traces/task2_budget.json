@@ -1,0 +1,30 @@
+{
+  "task": "budgeted_observations",
+  "budget": 40,
+  "result": {
+    "ok": true,
+    "data": "{\"report\": \"important findings and details important findings and details important findings and details important findings and details important findings and details important findings and details important findings and details important findings and…[truncated]",
+    "error": null,
+    "meta": {
+      "tokens": 40,
+      "truncated": true,
+      "attempts": 1,
+      "cached": false
+    }
+  },
+  "tool_trace": [
+    {
+      "event": "tool_call",
+      "tool": "large_report",
+      "argument_sha256": "cc8fe44f8e1d2a6a73480fa61ef5c4f792c79168af7e3aafc956cc448683a60d",
+      "ok": true,
+      "error_code": null,
+      "meta": {
+        "tokens": 40,
+        "truncated": true,
+        "attempts": 1,
+        "cached": false
+      }
+    }
+  ]
+}

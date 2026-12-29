@@ -1,0 +1,54 @@
+{
+  "task": "response_envelope",
+  "success": {
+    "ok": true,
+    "data": "{\"message\": \"Hello, Topic 12!\"}",
+    "error": null,
+    "meta": {
+      "tokens": 11,
+      "truncated": false,
+      "attempts": 1,
+      "cached": false
+    }
+  },
+  "failure": {
+    "ok": false,
+    "data": null,
+    "error": {
+      "code": "tool_error",
+      "message": "ValueError: example failure",
+      "category": "fatal",
+      "retryable": false
+    },
+    "meta": {
+      "attempts": 1,
+      "cached": false
+    }
+  },
+  "tool_trace": [
+    {
+      "event": "tool_call",
+      "tool": "greeting",
+      "argument_sha256": "9c510b95b4cde7474a71840edb40a37f4518a95c04acd5adb42631b6ac5af688",
+      "ok": true,
+      "error_code": null,
+      "meta": {
+        "tokens": 11,
+        "truncated": false,
+        "attempts": 1,
+        "cached": false
+      }
+    },
+    {
+      "event": "tool_call",
+      "tool": "broken",
+      "argument_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "ok": false,
+      "error_code": "tool_error",
+      "meta": {
+        "attempts": 1,
+        "cached": false
+      }
+    }
+  ]
+}
