@@ -95,3 +95,30 @@ A public GitHub repository and Loom/YouTube recording require your own accounts 
 publishing actions. This folder contains the source, tests, generated traces, evidence
 commands, and reflection; publish it only after reviewing the outputs and confirming no
 credentials were added.
+
+
+## Interactive dashboard and deployment
+
+The Streamlit dashboard exposes:
+- Overview of the response-shaping architecture.
+- Buttons for Tasks 1-5 that call the real assessment functions and write traces.
+- A ten-goal ablation results view with raw-versus-shaped success metrics.
+- Guardrail demonstration and JSON trace browser/downloads.
+
+Live application: https://tool-response-lab.onrender.com
+
+Render service: https://dashboard.render.com/web/srv-dcpqfg4ipgvc73blmveg
+
+The hosted dashboard is deployed on Render Free in Frankfurt with Python 3.11.11.
+It is fully offline and does not require an API key. Render Free instances may sleep
+after inactivity and use ephemeral local storage, so traces created interactively in
+the hosted instance are temporary; committed repository traces remain durable.
+
+For local dashboard development:
+
+```bash
+python -m pip install -r requirements-web.txt
+streamlit run app.py
+```
+
+Deployment settings and smoke-test instructions are in [DEPLOYMENT.md](DEPLOYMENT.md).
