@@ -73,3 +73,68 @@ def test_error_taxonomy_and_ablation_measure_ten_goals() -> None:
     assert result["goal_count"] == 10
     assert result["raw"]["successes"] == 0
     assert result["shaped"]["successes"] == 10
+
+
+def test_cache_key_includes_output_budget() -> None:
+    calls = 0
+
+    def lookup() -> str:
+        nonlocal calls
+        calls += 1
+        return "a useful response " * 20
+
+    observer = ToolObserver()
+    small = observer.observe("lookup", {}, lookup, budget=10)
+    larger = observer.observe("lookup", {}, lookup, budget=20)
+    assert calls == 2
+    assert small["meta"]["tokens"] <= 10
+    assert larger["meta"]["tokens"] <= 20
+    assert larger["meta"]["cached"] is False
+
+
+def test_fatal_exception_is_not_retried() -> None:
+    calls = 0
+
+    def fatal() -> str:
+        nonlocal calls
+        calls += 1
+        raise ValueError("permanent input issue")
+
+    observer = ToolObserver(max_attempts=3, backoff_seconds=0)
+    result = observer.observe("fatal", {}, fatal)
+    assert result["ok"] is False
+    assert result["error"]["category"] == "fatal"
+    assert result["meta"]["attempts"] == 1
+    assert calls == 1
+
+
+def test_transient_retry_attempts_are_capped_at_three() -> None:
+    calls = 0
+
+    def unavailable() -> str:
+        nonlocal calls
+        calls += 1
+        raise ConnectionError("still unavailable")
+
+    observer = ToolObserver(max_attempts=10, backoff_seconds=0, sleep=lambda _delay: None)
+    result = observer.observe("unavailable", {}, unavailable)
+    assert result["ok"] is False
+    assert result["error"]["retryable"] is True
+    assert result["meta"]["attempts"] == 3
+    assert calls == 3
+
+
+def test_unserializable_arguments_are_rejected() -> None:
+    observer = ToolObserver()
+    result = observer.observe("bad_args", {"value": object()}, lambda value: str(value))
+    assert result["ok"] is False
+    assert result["error"]["code"] == "invalid_arguments"
+
+
+def test_trace_keeps_argument_hash_not_raw_arguments() -> None:
+    observer = ToolObserver()
+    observer.observe("lookup", {"secret_like_value": "do-not-log"}, lambda secret_like_value: "ok")
+    event = observer.trace[0]
+    assert "argument_sha256" in event
+    assert "args" not in event
+    assert "do-not-log" not in json.dumps(event)
